@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحدي كيمياء الباب الثاني (التحليل الكيميائي) - الصف الثالث الثانوي</title>
+    <!-- مكتبات المؤثرات البصرية وتصدير الشهادة كصورة -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            /* النمط الداكن العصري (الافتراضي) */
+            --bg-gradient: linear-gradient(135deg, #0b0f19 0%, #1e1b4b 100%);
+            --card-bg: #111827;
+            --text-main: #f9fafb;
+            --text-muted: #a5b4fc;
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --option-bg: #1f2937;
+            --option-border: #374151;
+            --status-bg: #182234;
+            --shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            --header-gradient: linear-gradient(90deg, #818cf8, #38bdf8);
+        }
+
+        body.theme-vibrant {
+            /* النمط الملون */
+            --bg-gradient: linear-gradient(135deg, #e0e7ff 0%, #f5f3ff 50%, #ecfdf5 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-main: #1e1b4b;
+            --text-muted: #4338ca;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --option-bg: #f8faff;
+            --option-border: #c7d2fe;
+            --status-bg: #eef2ff;
+            --shadow: 0 15px 35px rgba(79, 70, 229, 0.15);
+            --header-gradient: linear-gradient(90deg, #4f46e5, #06b6d4);
+        }
+
+        body.theme-light {
+            /* النمط الأبيض */
+            --bg-gradient: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --option-bg: #ffffff;
+            --option-border: #e2e8f0;
+            --status-bg: #f1f5f9;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --header-gradient: linear-gradient(90deg, #2563eb, #3b82f6);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 820px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* الشريط العلوي لتغيير المظهر */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .theme-switcher {
+            display: flex;
+            gap: 6px;
+            background: var(--status-bg);
+            padding: 5px;
+            border-radius: 30px;
+            border: 1px solid var(--option-border);
+        }
+
+        .theme-btn {
+            border: none;
+            background: none;
+            font-size: 0.88rem;
+            padding: 5px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .theme-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        /* الترويسة */
+        header {
+            text-align: center;
+            border-bottom: 2px dashed var(--option-border);
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            background: var(--header-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.65rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .designer-tag {
+            background: var(--status-bg);
+            color: var(--primary);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: inline-block;
+            font-weight: bold;
+            border: 1px solid var(--option-border);
+        }
+
+        /* شاشة البداية وإدخال الاسم */
+        .name-input-box {
+            background: var(--status-bg);
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid var(--option-border);
+            margin-bottom: 22px;
+            text-align: center;
+        }
+
+        .name-input-box label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+            color: var(--text-main);
+        }
+
+        .name-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 2px solid var(--primary);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-size: 1.05rem;
+            text-align: center;
+            font-weight: bold;
+            outline: none;
+        }
+
+        .name-input:focus {
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
+        }
+
+        /* بطاقات المستويات */
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+        }
+
+        .level-card {
+            background: var(--status-bg);
+            border: 2px solid var(--option-border);
+            border-radius: 18px;
+            padding: 20px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.25s ease;
+        }
+
+        .level-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.2);
+        }
+
+        .level-badge {
+            background: var(--primary);
+            color: #fff;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .level-card h3 {
+            color: var(--text-main);
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .level-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .q-count-tag {
+            font-weight: bold;
+            color: #10b981;
+            font-size: 0.9rem;
+        }
+
+        /* شاشة الاستعداد (جاري البدء + نصيحة) */
+        .ready-box {
+            text-align: center;
+            padding: 28px 20px;
+            background: var(--status-bg);
+            border: 2px dashed var(--primary);
+            border-radius: 18px;
+        }
+
+        .ready-box h2 {
+            color: var(--text-main);
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+        }
+
+        .ready-stats {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .tip-card {
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid #f59e0b;
+            border-radius: 14px;
+            padding: 15px 18px;
+            margin: 0 auto 24px auto;
+            max-width: 600px;
+            text-align: right;
+        }
+
+        .tip-card strong {
+            color: #f59e0b;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .tip-card p {
+            color: var(--text-main);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 13px 32px;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: scale(1.03);
+        }
+
+        /* شاشة اللعب */
+        .status-bar {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background: var(--status-bg);
+            padding: 12px 16px;
+            border-radius: 14px;
+            margin-bottom: 14px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            border: 1px solid var(--option-border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .badge-player { color: #38bdf8; }
+        .badge-score { color: #10b981; }
+        .badge-lives { color: #f87171; }
+        .badge-skips { color: #fbbf24; }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--option-border);
+            border-radius: 10px;
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            margin-bottom: 18px;
+            color: var(--text-main);
+            background: var(--status-bg);
+            padding: 18px;
+            border-radius: 14px;
+            border-right: 5px solid var(--primary);
+            font-weight: 700;
+            white-space: pre-line;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-btn {
+            background: var(--option-bg);
+            border: 2px solid var(--option-border);
+            color: var(--text-main);
+            border-radius: 14px;
+            padding: 14px 16px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-align: right;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            background: var(--status-bg);
+        }
+
+        .option-letter {
+            background: var(--status-bg);
+            border: 1px solid var(--option-border);
+            color: var(--primary);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .option-btn.correct {
+            background: #064e3b !important;
+            border-color: #10b981 !important;
+            color: #ecfdf5 !important;
+        }
+
+        .option-btn.wrong {
+            background: #7f1d1d !important;
+            border-color: #ef4444 !important;
+            color: #fef2f2 !important;
+            animation: shake 0.3s;
+        }
+
+        .explanation-box {
+            display: none;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid #10b981;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .actions-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.95rem;
+            min-width: 110px;
+        }
+
+        .btn-skip { background: #78350f; color: #fde68a; }
+        .btn-next { background: #059669; color: #ffffff; display: none; }
+        .btn-end { background: #7f1d1d; color: #fecaca; }
+
+        /* شاشة النهاية وشهادة التقدير */
+        .end-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .score-card {
+            background: var(--status-bg);
+            border: 2px solid var(--primary);
+            border-radius: 18px;
+            padding: 26px 20px;
+            margin-bottom: 18px;
+            color: var(--text-main);
+        }
+
+        .student-cert-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #38bdf8;
+            margin: 10px 0;
+        }
+
+        .final-score {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #10b981;
+            margin: 10px 0;
+        }
+
+        .share-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-share {
+            padding: 13px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-whatsapp { background: #25d366; }
+        .btn-facebook { background: #1877f2; }
+        .btn-image { background: #8b5cf6; }
+        .btn-restart { background: var(--primary); }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+    </style>
+</head>
+<body class="theme-dark">
+
+    <div class="container">
+        <!-- شريط تغيير المظهر -->
+        <div class="top-bar">
+            <span style="font-size: 0.9rem; font-weight: bold; color: var(--text-muted);">المظهر:</span>
+            <div class="theme-switcher">
+                <button class="theme-btn" id="btn-theme-vibrant" onclick="setTheme('vibrant')">ملون</button>
+                <button class="theme-btn" id="btn-theme-light" onclick="setTheme('light')">أبيض</button>
+                <button class="theme-btn active" id="btn-theme-dark" onclick="setTheme('dark')">داكن</button>
+            </div>
+        </div>
+
+        <!-- ترويسة اللعبة -->
+        <header>
+            <h1>⚗️ تحدي الكيمياء: الباب الثاني (الشقوق الحامضية والقاعدية)</h1>
+            <div class="designer-tag">
+                مصمم اللعبة: أ/ عبد الرحمن عبد الله - 01021779644
+            </div>
+        </header>
+
+        <!-- 1. شاشة البداية (إدخال الاسم واختيار المستوى) -->
+        <div id="start-screen">
+            <div class="name-input-box">
+                <label for="player-name-input">✍️ اكتب اسمك يا بطل لتسجيله في شهادة التقدير:</label>
+                <input type="text" id="player-name-input" class="name-input" placeholder="اكتب اسمك هنا...">
+            </div>
+
+            <div class="levels-grid">
+                <div class="level-card" onclick="prepareLevel(0)">
+                    <span class="level-badge">المستوى الأول</span>
+                    <h3>أساسيات التحليل ومجموعة HCl المخفف</h3>
+                    <p>التحليل الكيفي والكمي، قواعد الذوبان، والكشف عن أنيونات الكربونات والبيكربونات والكبريتيد والكبريتيت والثيوكبريتات والنيتريت.</p>
+                    <div class="q-count-tag">📝 36 سؤالاً</div>
+                </div>
+
+                <div class="level-card" onclick="prepareLevel(1)">
+                    <span class="level-badge" style="background: #f59e0b;">المستوى الثاني</span>
+                    <h3>مجموعتي H₂SO₄ المركز و BaCl₂</h3>
+                    <p>الكشف عن الكلوريد والبروميد واليوديد والنيترات، والفوسفات والكبريتات، والتجارب التأكيدية وتدريبات الربط بين الأنيونات.</p>
+                    <div class="q-count-tag">📝 38 سؤالاً</div>
+                </div>
+
+                <div class="level-card" onclick="prepareLevel(2)">
+                    <span class="level-badge" style="background: #10b981;">المستوى الثالث</span>
+                    <h3>الكشف عن الشقوق القاعدية (الكاتيونات)</h3>
+                    <p>المجموعات التحليلية الخمس للكاتيونات، كواشفها، ألوان الرواسب، وذوبانها في الأحماض والقلويات وتطبيقات التمييز.</p>
+                    <div class="q-count-tag">📝 42 سؤالاً</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. شاشة الاستعداد (جاري البدء + نصيحة) -->
+        <div id="ready-screen" class="hidden">
+            <div class="ready-box">
+                <h2 id="ready-greeting">أهلاً بك يا بطل!</h2>
+                <h3 id="ready-level-title" style="color: var(--primary); margin-bottom: 10px;">المستوى الأول</h3>
+                <p class="ready-stats" id="ready-level-info"></p>
+
+                <div class="tip-card">
+                    <strong>💡 نصيحة كيميائية قبل البدء:</strong>
+                    <p id="chemistry-tip-text"></p>
+                </div>
+
+                <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                    <button class="btn-primary" onclick="startActualQuiz()">▶️ بدء التحدي الآن</button>
+                    <button class="btn-action" style="background: var(--option-bg); color: var(--text-main); border: 1px solid var(--option-border); max-width: 160px;" onclick="goHome()">🔙 تغيير المستوى</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. شاشة اللعب -->
+        <div id="quiz-screen" class="hidden">
+            <div class="status-bar">
+                <span class="badge-player">👤 <span id="display-player-name">الطالب</span></span>
+                <span class="badge-score">🏆 النقاط: <span id="score-val">0</span></span>
+                <span class="badge-lives">❤️ القلوب: <span id="lives-val">5/5</span></span>
+                <span class="badge-skips">⏩ التخطي: <span id="skips-val">3/3</span></span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <div class="question-box" id="question-text">جارٍ تحميل السؤال...</div>
+
+            <div class="options-grid" id="options-container"></div>
+
+            <div class="explanation-box" id="explanation-box"></div>
+
+            <div class="actions-bar">
+                <button class="btn-action btn-skip" id="btn-skip" onclick="skipQuestion()">⏩ تخطي السؤال (3)</button>
+                <button class="btn-action btn-next" id="btn-next" onclick="nextQuestion()">السؤال التالي ⬅️</button>
+                <button class="btn-action btn-end" onclick="endGame('manual')">🛑 إنهاء التحدي</button>
+            </div>
+        </div>
+
+        <!-- 4. شاشة النتيجة وشهادة التقدير -->
+        <div id="end-screen" class="end-screen">
+            <div class="score-card" id="export-card">
+                <h2>🎓 شهادة تقدير وإنجاز</h2>
+                <p style="color: var(--text-muted); margin-top: 4px;" id="cert-level-title"></p>
+                <div class="student-cert-name" id="cert-student-name"></div>
+                <div class="final-score" id="final-score-val">0 نقطة</div>
+                <p id="evaluation-text" style="font-weight: bold; font-size: 1.1rem; line-height: 1.6;"></p>
+                <div style="margin-top: 16px; border-top: 1px dashed var(--option-border); padding-top: 10px; font-size: 0.88rem; color: var(--text-muted);">
+                    إعداد وتصميم الأستاذ: عبد الرحمن عبد الله | هاتف: 01021779644
+                </div>
+            </div>
+
+            <div class="share-buttons">
+                <button class="btn-share btn-image" onclick="downloadResultImage()">📸 تحميل الشهادة كصورة للستوري</button>
+                <button class="btn-share btn-whatsapp" onclick="shareWhatsApp()">💬 إرسال النتيجة عبر واتساب</button>
+                <button class="btn-share btn-facebook" onclick="shareFacebook()">🌐 نسخ النتيجة للنشر على فيسبوك</button>
+                <button class="btn-share btn-restart" onclick="goHome()">🔄 العودة لاختيار مستوى آخر</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // المؤثرات الصوتية
+        let audioCtx;
+        function getAudioContext() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                if (type === 'correct') {
+                    [659.25, 880].forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.12);
+                        gain.gain.setValueAtTime(0, now + i * 0.12);
+                        gain.gain.linearRampToValueAtTime(0.18, now + i * 0.12 + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.35);
+                        osc.connect(gain); gain.connect(ctx.destination);
+                        osc.start(now + i * 0.12); osc.stop(now + i * 0.12 + 0.35);
+                    });
+                } else if (type === 'wrong') {
+                    [160, 120].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.15);
+                        gain.gain.setValueAtTime(0.2, now + idx * 0.15);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.15 + 0.14);
+                        osc.connect(gain); gain.connect(ctx.destination);
+                        osc.start(now + idx * 0.15); osc.stop(now + idx * 0.15 + 0.14);
+                    });
+                } else if (type === 'win') {
+                    [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+                        gain.gain.setValueAtTime(0, now + idx * 0.1);
+                        gain.gain.linearRampToValueAtTime(0.15, now + idx * 0.1 + 0.03);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.45);
+                        osc.connect(gain); gain.connect(ctx.destination);
+                        osc.start(now + idx * 0.1); osc.stop(now + idx * 0.1 + 0.45);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        // قاعدة بيانات المستويات الثلاثة (116 سؤالاً كاملاً - جميع أسئلة الملف)
+        const levelsData = [
+            {
+                title: "المستوى الأول: أساسيات التحليل ومجموعة HCl المخفف",
+                tips: [
+                    "جميع أملاح الصوديوم والبوتاسيوم والأمونيوم والنيترات والبيكربونات تذوب في الماء بلا استثناء!",
+                    "فرق بين غاز CO₂ (عديم الرائحة يعكر ماء الجير) وغاز SO₂ (نفاذ الرائحة يخضر ثاني كرومات البوتاسيوم المحمضة).",
+                    "الثيوكبريتات تعطي مع HCl المخفف غاز SO₂ نفاذ الرائحة مع معلق أصفر من الكبريت."
+                ],
+                questions: [
+                    { q: "جميع أملاح ............. تذوب في الماء :", options: ["النيترات", "الأمونيوم", "البيكربونات", "جميع ما سبق"], ans: 3, exp: "جميع أملاح النيترات والأمونيوم والبيكربونات (والصوديوم والبوتاسيوم) تذوب في الماء." },
+                    { q: "جميع أملاح الكربونات لا تذوب في الماء عدا :", options: ["الصوديوم", "البوتاسيوم", "الأمونيوم", "جميع ما سبق"], ans: 3, exp: "كربونات الصوديوم والبوتاسيوم والأمونيوم فقط هي التي تذوب في الماء." },
+                    { q: "تذوب بعض أملاح ............. في الماء ، بينما تذوب جميع أملاح ............. في الماء :", options: ["الكربونات – البيكربونات", "البيكربونات – الكربونات", "البيكربونات – الكبريتيدات", "الثيوكبريتات – الكربونات"], ans: 0, exp: "تذوب بعض أملاح الكربونات (Na, K, NH₄) بينما تذوب جميع أملاح البيكربونات في الماء." },
+                    { q: "أكثر الأحماض الآتية ثباتاً هو :", options: ["الكربونيك", "الكبريتيك", "الهيدروكلوريك", "النيتروز"], ans: 1, exp: "حمض الكبريتيك (H₂SO₄) من مجموعة الأحماض عالية الثبات." },
+                    { q: "أقل الأحماض الآتية ثباتاً هو :", options: ["النيتروز", "الكبريتوز", "الكبريتيك", "الهيدروبروميك"], ans: 0, exp: "حمض النيتروز (HNO₂) وحمض الكربونيك والكبريتوز من الأحماض غير الثابتة، والنيتروز أقلها ثباتاً هنا مقارنة بالباقي." },
+                    { q: "يعتبر كبريتيد الصوديوم مثال لأحد أملاح حمض :", options: ["الثيوكبريتيك", "الهيدروكبريتيك", "الكبريتيك", "الكبريتوز"], ans: 1, exp: "كبريتيد الصوديوم (Na₂S) يشتق من حمض الهيدروكبريتيك (H₂S)." },
+                    { q: "يعتبر ............. مثال لأحد أملاح حمض الكربونيك :", options: ["كربونات الصوديوم", "بيكربونات الصوديوم", "كبريتات الصوديوم", "الإجابتان (أ) ، (ب) صحيحتان"], ans: 3, exp: "كل من الكربونات (CO₃²⁻) والبيكربونات (HCO₃⁻) أملاح لحمض الكربونيك (H₂CO₃)." },
+                    { q: "يطلق على التحليل الذي يهدف إلى التعرف على مكونات المادة :", options: ["التحليل الكمي", "التحليل الكيفي", "التحليل النوعي", "(ب) ، (ج) معاً"], ans: 3, exp: "التحليل الكيفي أو الوصفي أو النوعي يهدف للتعرف على مكونات المادة." },
+                    { q: "تحليل ............. يتم فيه الكشف عن العناصر والمجموعات الوظيفية في المركب :", options: ["المركبات العضوية", "المركبات غير العضوية", "الشق الحامضي", "الشق القاعدي"], ans: 0, exp: "في تحليل المركبات العضوية يتم الكشف عن العناصر والمجموعات الوظيفية." },
+                    { q: "تحليل المركبات غير العضوية يهدف إلى التعرف على :", options: ["الأيونات المكونة للملح", "الكاتيون والأنيون المكونان للملح", "الشق الحامضي والشق القاعدي للملح", "جميع ما سبق"], ans: 3, exp: "جميعها مسميات مترادفة للأيونات المكونة للملح غير العضوي." },
+                    { q: "أي مما يلي ليس مثالاً للتحليل الكيميائي الكمي ؟", options: ["تعيين تركيز أحد المركبات في محلول ما", "التعرف على الأيونات في المركبات", "تحديد نسبة العناصر في المركبات", "تعيين كتلة مادة في عينة غير نقية"], ans: 1, exp: "التعرف على الأيونات دون تقدير كميتها هو تحليل كيفي وليس كمي." },
+                    { q: "أي مما يلي ليس مثالاً للتحليل الكيميائي الكيفي ؟", options: ["تحديد نسبة السكر في الدم", "يتكون النشادر من النيتروجين والهيدروجين", "معرفة ما تحتويه المياه من ملوثات", "الكشف عن غاز CO₂"], ans: 0, exp: "تحديد نسبة السكر في الدم تقدير كمي وليس كيفياً." },
+                    { q: "الكشف عن مجموعة أنيونات حمض الهيدروكلوريك المخفف يعتمد على :", options: ["تكون راسب ملون", "تكون حمض ثابت", "تطاير غاز", "ليس أياً مما سبق"], ans: 2, exp: "يطرد حمض HCl الأحماض الأقل ثباتاً في صورة غازات يمكن التعرف عليها." },
+                    { q: "عند إضافة حمض الهيدروكلوريك المخفف إلى ملح ............. يحدث فوران ويتصاعد غاز يعكر ماء الجير الرائق :", options: ["كربونات الصوديوم", "بيكربونات الصوديوم", "كبريتات الصوديوم", "الإجابتان (أ) ، (ب) صحيحتان"], ans: 3, exp: "كل من الكربونات والبيكربونات يتفاعل مع HCl ويتصاعد غاز CO₂." },
+                    { q: "عند إضافة حمض الهيدروكلوريك المخفف إلى كربونات الصوديوم يتصاعد غاز عند إمراره في ماء جير رائق لمدة قصيرة يتكون :", options: ["Ca(OH)₂", "CaCO₃", "CaO", "NaHCO₃"], ans: 1, exp: "يتكون راسب أبيض من كربونات الكالسيوم (CaCO₃) شحيح الذوبان في الماء." },
+                    { q: "يمكن التمييز بين كربونات الصوديوم وبيكربونات الصوديوم باستخدام :", options: ["حمض الهيدروكلوريك المخفف", "محلول كبريتات ماغنسيوم", "كاشف شيف", "الإجابتان (أ) ، (ج) صحيحتان"], ans: 1, exp: "كبريتات الماغنسيوم تعطي راسباً أبيض على البارد مع الكربونات، وبعد التسخين مع البيكربونات." },
+                    { q: "تتفق أملاح الكربونات والبيكربونات في كل مما يلي ما عدا :", options: ["تشتق من حمض واحد", "تتفاعل مع حمض HCl مكونة غاز CO₂", "تذوب جميعها في الماء", "تتفاعل محاليلها مع محلول MgSO₄ مكونة راسب أبيض"], ans: 2, exp: "جميع أملاح البيكربونات تذوب في الماء، بينما معظم أملاح الكربونات لا تذوب في الماء." },
+                    { q: "عند تسخين بيكربونات الماغنسيوم يتكون راسب ............. اللون :", options: ["أبيض", "بني", "أسود", "أزرق"], ans: 0, exp: "تنحل بيكربونات الماغنسيوم بالحرارة إلى راسب أبيض من كربونات الماغنسيوم (MgCO₃)." },
+                    { q: "غاز (X) له رائحة نفاذة ويمكن أكسدته، وغاز (Y) يكون راسب أبيض عند إمراره في محلول Ca(OH)₂، فيكون (X) و (Y) هما :", options: ["(X): SO₃ ، (Y): CO₂", "(X): N₂O₃ ، (Y): CO₂", "(X): SO₂ ، (Y): CO₂", "(X): CO₂ ، (Y): SO₂"], ans: 2, exp: "غاز SO₂ له رائحة نفاذة ويتأكسد إلى SO₃، وغاز CO₂ يعكر ماء الجير مكوناً راسب أبيض من CaCO₃." },
+                    { q: "عند إضافة حمض الهيدروكلوريك المخفف إلى ............. يتصاعد غاز له رائحة نفاذة ويخضر ورقة مبللة بمحلول ثاني كرومات البوتاسيوم البرتقالية المحمضة بحمض الكبريتيك :", options: ["كبريتيد الصوديوم", "كبريتيت الصوديوم", "نيتريت الصوديوم", "كبريتات الصوديوم"], ans: 1, exp: "يتصاعد غاز ثاني أكسيد الكبريت (SO₂) من أملاح الكبريتيت." },
+                    { q: "يتحول لون محلول ثاني كرومات البوتاسيوم المحمضة بحمض الكبريتيك من اللون البرتقالي إلى اللون الأخضر عندما يمر فيه غاز :", options: ["CO₂", "SO₂", "NO₂", "H₂S"], ans: 1, exp: "يختزل غاز SO₂ أيونات الكروم السداسية البرتقالية إلى أيونات الكروم الثلاثية الخضراء." },
+                    { q: "يتحول لون ثاني كرومات البوتاسيوم المحمضة بحمض الكبريتيك من البرتقالي إلى الأخضر بسبب تكون :", options: ["CrO₄²⁻(aq)", "Cr₂O₇²⁻(aq)", "Cr₂O₃(s)", "Cr⁺³(aq)"], ans: 3, exp: "بسبب اختزال أيونات الكروم إلى أيونات الكروم الثلاثية Cr⁺³(aq) ذات اللون الأخضر." },
+                    { q: "عند إضافة حمض الهيدروكلوريك المخفف إلى ملح ............. يتصاعد غاز شفاف له رائحة كريهة ويسود ورقة مبللة بخلات الرصاص II :", options: ["كبريتيد الصوديوم", "كبريتيت الصوديوم", "كربونات الصوديوم", "كبريتات الصوديوم"], ans: 0, exp: "يتصاعد غاز كبريتيد الهيدروجين (H₂S) كريه الرائحة ويكوّن راسباً أسود من PbS." },
+                    { q: "عند تسخين برادة الحديد مع الكبريت ثم إضافة HCl(aq) إلى الناتج يتصاعد غاز :", options: ["ثالث أكسيد الكبريت", "كبريتيد الهيدروجين", "ثاني أكسيد الكبريت", "الهيدروجين"], ans: 1, exp: "يتكون FeS الذي يتفاعل مع HCl المخفف مكوناً غاز H₂S." },
+                    { q: "يتكون راسب أسود عند إضافة محلول نيترات الفضة إلى محلول :", options: ["كبريتيت الصوديوم", "كبريتيد الصوديوم", "نيتريت الصوديوم", "كربونات الصوديوم"], ans: 1, exp: "يتكون راسب أسود من كبريتيد الفضة (Ag₂S)." },
+                    { q: "يتكون راسب أبيض يسود بالتسخين عند إضافة محلول نيترات الفضة إلى محلول :", options: ["كبريتيت الصوديوم", "كبريتيد الصوديوم", "نيتريت الصوديوم", "كربونات الصوديوم"], ans: 0, exp: "يتكون راسب أبيض من كبريتيت الفضة (Ag₂SO₃) يسود بالتسخين." },
+                    { q: "يزول اللون البنفسجي لبرمنجنات البوتاسيوم المحمضة بحمض الكبريتيك عند إضافتها لمحلول :", options: ["كبريتات الصوديوم", "كبريتيد الصوديوم", "نيتريت الصوديوم", "كربونات الصوديوم"], ans: 2, exp: "تؤكسد البرمنجنات أيونات النيتريت (NO₂⁻) إلى نيترات (NO₃⁻) ويزول لونها البنفسجي." },
+                    { q: "زوال لون محلول البرمنجنات البنفسجي عند إضافة المادة (X) إليه يدل على أن المادة (X) :", options: ["قلوية", "أحد أملاح الألومنيوم", "عامل مؤكسد", "عامل مختزل"], ans: 3, exp: "البرمنجنات عامل مؤكسد قوي، وزوال لونها يدل على اختزالها بواسطة عامل مختزل (X)." },
+                    { q: "عند اختزال أيونات Mn⁺⁷ الموجودة في KMnO₄ إلى أيونات Mn⁺² في محلول MnSO₄ فإن لون المحلول :", options: ["يزول", "يتحول من برتقالي إلى أصفر", "يصبح بنفسجي", "يظل عديم اللون"], ans: 0, exp: "تتحول البرمنجنات البنفسجية إلى كبريتات منجنيز II عديمة اللون فيزول اللون." },
+                    { q: "الملح الصلب + HCl المخفف ← يتصاعد غاز نفاذ الرائحة مع ظهور راسب أصفر، يكون الشق الحامضي :", options: ["ثيوكبريتات", "كربونات", "كبريتيد", "كبريتيت"], ans: 0, exp: "أنيون الثيوكبريتات (S₂O₃²⁻) يعطي غاز SO₂ ومعلق أصفر من الكبريت." },
+                    { q: "عند إضافة حمض الهيدروكلوريك المخفف إلى محلول ثيوكبريتات الصوديوم يتكون راسب أصفر معلق من الكبريت مصحوب بتطاير غاز :", options: ["ثاني أكسيد الكربون", "ثاني أكسيد الكبريت", "الأكسجين", "ثالث أكسيد الكبريت"], ans: 1, exp: "يتطاير غاز ثاني أكسيد الكبريت (SO₂)." },
+                    { q: "غاز ............. عديم اللون يتحول عند فوهة الأنبوبة إلى بني محمر :", options: ["NO", "SO₂", "CO₂", "H₂S"], ans: 0, exp: "غاز أكسيد النيتريك (NO) يتأكسد بأكسجين الهواء عند الفوهة إلى NO₂ البني المحمر." },
+                    { q: "يتصاعد غاز كريه الرائحة عند إضافة حمض الهيدروكلوريك المخفف إلى :", options: ["ثيوكبريتات", "نيتريت", "كبريتيد", "كربونات"], ans: 2, exp: "أملاح الكبريتيد (S²⁻) تعطي غاز H₂S كريه الرائحة." },
+                    { q: "يزول لون محلول اليود البني عند إضافته إلى :", options: ["ثيوكبريتات الصوديوم", "نيتريت الصوديوم", "كبريتيد الصوديوم", "كربونات الصوديوم"], ans: 0, exp: "تختزل ثيوكبريتات الصوديوم اليود البني إلى يوديد الصوديوم عديم اللون." },
+                    { q: "عند إضافة محلول اليود البني إلى أحد أملاح الثيوكبريتات فإنه :", options: ["يتأكسد اليود البني", "يختزل اليود البني", "تزداد درجة لون اليود البني", "لا توجد إجابة صحيحة"], ans: 1, exp: "يُختزل اليود (I₂) إلى أيونات اليوديد (I⁻) عديمة اللون." },
+                    { q: "إذا علمت أن الغاز H₂X غير ثابت كريه الرائحة، والأملاح PbX , CuX سوداء اللون فإن الأنيون X هو :", options: ["SO₄²⁻", "SO₃²⁻", "S₂O₃²⁻", "S²⁻"], ans: 3, exp: "الغاز H₂S كريه الرائحة، وكبريتيدات الرصاص والنحاس (PbS, CuS) رواسب سوداء اللون." }
+                ]
+            },
+            {
+                title: "المستوى الثاني: مجموعتي H₂SO₄ المركز و BaCl₂",
+                tips: [
+                    "بروميد الفضة (AgBr) أبيض مصفر يذوب ببطء في محلول النشادر، أما يوديد الفضة (AgI) أصفر لا يذوب في محلول النشادر!",
+                    "أبخرة البروم البرتقالية الحمراء تصفر ورقة مبللة بالنشا، أما أبخرة اليود البنفسجية فتزرق ورقة مبللة بالنشا.",
+                    "فوسفات الباريوم (Ba₃(PO₄)₂) يذوب في HCl المخفف، بينما كبريتات الباريوم (BaSO₄) لا يذوب في HCl المخفف."
+                ],
+                questions: [
+                    { q: "يعتبر حمض الكبريتيك المركز أكثر ثباتاً من :", options: ["حمض الهيدروكلوريك", "حمض الهيدروبروميك", "حمض النيتريك", "جميع ما سبق"], ans: 3, exp: "حمض الكبريتيك المركز أكثر ثباتاً من HCl و HBr و HI و HNO₃." },
+                    { q: "عند إضافة حمض الكبريتيك المركز إلى بروميد الصوديوم يتكون :", options: ["أبخرة برتقالية تصفر ورقة مبللة بالنشا", "أبخرة بنفسجية تزرق ورقة مبللة بالنشا", "أبخرة بنية حمراء", "سحب بيضاء"], ans: 0, exp: "يتصاعد غاز HBr الذي يتأكسد جزئياً إلى أبخرة البروم (Br₂) البرتقالية الحمراء." },
+                    { q: "يمكن إذابة كلوريد الفضة بأحد محاليل المركبات الآتية :", options: ["حمض الهيدروكلوريك المخفف", "حمض النيتريك المخفف", "حمض الكبريتيك المخفف", "الأمونيا"], ans: 3, exp: "راسب كلوريد الفضة (AgCl) الأبيض يذوب بسرعة في محلول الأمونيا (النشادر) المركز." },
+                    { q: "عند إضافة محلول نيترات الفضة إلى محلول بروميد البوتاسيوم يتكون راسب لونه :", options: ["بنفسجي", "أبيض مصفر", "أحمر طوبي", "أحمر برتقالي"], ans: 1, exp: "يتكون راسب أبيض مصفر من بروميد الفضة (AgBr)." },
+                    { q: "عند تعريض ورقة النشا المبللة بالماء إلى أبخرة البروم البرتقالية فإنها تتلون باللون :", options: ["الأصفر", "الأزرق", "البرتقالي", "الأحمر"], ans: 0, exp: "أبخرة البروم تصفر ورقة مبللة بمحلول النشا." },
+                    { q: "يتفاعل محلول نيترات الفضة مع محلولي ملحين يعطي مع أحدهما راسب أصفر (X) لا يذوب في محلول الأمونيا، كما يتفاعل مع محلول الملح الآخر ويعطي راسب (Y) الذي يستخدم في أفلام التصوير، فيكون (X) و (Y) هما :", options: ["(X): كلوريد الفضة و (Y): فوسفات الفضة", "(X): كبريتيت الفضة و (Y): كلوريد الفضة", "(X): يوديد الفضة و (Y): بروميد الفضة", "(X): فوسفات الفضة و (Y): بروميد الفضة"], ans: 2, exp: "يوديد الفضة أصفر لا يذوب في النشادر، وبروميد الفضة يُستخدم في أفلام التصوير الحساسة للضوء." },
+                    { q: "يتكون راسب أصفر يذوب في محلول النشادر عند إضافة محلول نيترات الفضة إلى محلول :", options: ["الفوسفات", "الكبريتيد", "اليوديد", "البروميد"], ans: 0, exp: "فوسفات الفضة (Ag₃PO₄) راسب أصفر يذوب في محلول النشادر وحمض النيتريك." },
+                    { q: "إذا أضيف حمض الكبريتيك المركز إلى أحد الأملاح وتصاعد غاز بني محمر تزداد كثافته عند إضافة قليل من خراطة النحاس فإن أنيون الملح يكون :", options: ["Br⁻", "Cl⁻", "NO₃⁻", "I⁻"], ans: 2, exp: "إضافة النحاس تزيد من كثافة أبخرة NO₂ البنية الحمراء في حالة أملاح النيترات (NO₃⁻)." },
+                    { q: "عند تفاعل حمض النيتريك المركز مع خراطة نحاس يتصاعد غاز :", options: ["NO₂", "NO", "N₂O₃", "N₂O"], ans: 0, exp: "يتصاعد غاز ثاني أكسيد النيتروجين (NO₂) ذو اللون البني المحمر." },
+                    { q: "عند تفكك HNO₂ يتصاعد غاز :", options: ["NO", "H₂O", "NO₂", "H₂S"], ans: 0, exp: "ينحل حمض النيتروز (3HNO₂ → HNO₃ + H₂O + 2NO) ويتصاعد غاز NO." },
+                    { q: "عند تفكك HNO₃ يتصاعد غاز :", options: ["NO", "H₂O", "NO₂", "H₂S"], ans: 2, exp: "ينحل حمض النيتريك (4HNO₃ → 2H₂O + 4NO₂ + O₂) ويتصاعد غاز NO₂." },
+                    { q: "عند إجراء اختبار الحلقة البنية يلزم استخدام ............. حديثة التحضير :", options: ["NaNO₃(aq)", "FeSO₄(aq)", "H₂SO₄(aq)", "FeCl₃(aq)"], ans: 1, exp: "يجب استخدام كبريتات حديد II حديثة التحضير حتى لا تكون قد تأكسدت إلى كبريتات حديد III." },
+                    { q: "الصيغة الكيميائية لمركب الحلقة البنية هي :", options: ["FeSO₄.NO", "FeSO₄", "Fe(NO₃)₂.NO", "Fe₂(SO₄)₃.NO"], ans: 0, exp: "مركب الحلقة البنية صيغته FeSO₄.NO." },
+                    { q: "لا يمكن الكشف عن أنيون ............. باستخدام حمض الهيدروكلوريك المخفف أو حمض الكبريتيك المركز :", options: ["NO₂⁻", "NO₃⁻", "CO₃⁻²", "PO₄⁻³"], ans: 3, exp: "الفوسفات (PO₄³⁻) من مجموعة محلول كلوريد الباريوم (BaCl₂) ولا يتأثر بالأحماض." },
+                    { q: "عند إضافة محلول كلوريد الباريوم إلى محلول فوسفات الصوديوم يتكون راسب :", options: ["أبيض يذوب في حمض الهيدروكلوريك", "أصفر يذوب في محلول النشادر", "أبيض لا يذوب في حمض الهيدروكلوريك", "أبيض مصفر يصبح قاتم في الضوء"], ans: 0, exp: "يتكون راسب أبيض من فوسفات الباريوم Ba₃(PO₄)₂ يذوب في حمض HCl المخفف." },
+                    { q: "عند إضافة حمض ............. إلى محلول ملح ............. يتكون راسب أبيض :", options: ["الهيدروكلوريك / نيترات الماغنسيوم", "الكبريتيك / نيترات الحديد II", "النيتريك / نيترات الماغنسيوم", "الكبريتيك / نيترات الباريوم"], ans: 3, exp: "يتكون راسب أبيض من كبريتات الباريوم (BaSO₄) شحيح الذوبان في الماء." },
+                    { q: "محلول أسيتات الرصاص II يكون راسب أسود مع أنيون ............. ، بينما يكون راسب أبيض مع أنيون ............. :", options: ["الفوسفات – الكبريتات", "الكبريتيد – الكبريتات", "الكبريتات – الكبريتيد", "الكبريتيت – الكبريتات"], ans: 1, exp: "أسيتات الرصاص II تعطي راسب أسود مع الكبريتيد (PbS) وراسب أبيض مع الكبريتات (PbSO₄)." },
+                    { q: "محلول X يحتوي على نوعين من الأنيونات: عند تفاعله مع حمض HCl يتصاعد غاز يعكر ماء الجير الرائق، وعند إضافة محلول نيترات الفضة إليه يكون راسب أصفر لا يذوب في محلول النشادر المركز. ما الأنيونين الموجودين في المحلول X ؟", options: ["I⁻ , SO₄²⁻", "Cl⁻ , SO₄²⁻", "Cl⁻ , CO₃²⁻", "I⁻ , CO₃²⁻"], ans: 3, exp: "غاز يعكر ماء الجير يدل على الكربونات (CO₃²⁻)، وراسب أصفر لا يذوب في النشادر يدل على اليوديد (I⁻)." },
+                    { q: "جميع هذه الأملاح تذوب في محلول النشادر المركز ما عدا :", options: ["كلوريد الفضة", "بروميد الفضة", "يوديد الفضة", "فوسفات الفضة"], ans: 2, exp: "يوديد الفضة (AgI) لا يذوب في محلول النشادر المركز." },
+                    { q: "عند إمرار عينة من هواء ملوث بغازي SO₂ و CO₂ في ثاني كرومات البوتاسيوم المحمضة بحمض الكبريتيك، ثم في محلول هيدروكسيد الكالسيوم لمدة قصيرة يحدث الآتي (المحلول الأول / المحلول الثاني) :", options: ["لا يتغير لونه البرتقالي / يكون راسب أبيض", "لا يتغير لونه البرتقالي / لا يتعكر", "يخضر لونه / يتعكر", "يخضر لونه / لا يتعكر"], ans: 2, exp: "غاز SO₂ يخضر ثاني كرومات البوتاسيوم، وغاز CO₂ يعكر ماء الجير (هيدروكسيد الكالسيوم)." },
+                    { q: "تقوم المادة (X) بدور ............. عندما تتفاعل مع محلول يوديد البوتاسيوم فتنفصل أبخرة اليود، وبدور ............. عندما تتفاعل مع محلول برمنجنات البوتاسيوم المحمضة فتزيل لونه :", options: ["العامل المؤكسد / العامل المؤكسد", "العامل المختزل / العامل المؤكسد", "العامل المؤكسد / العامل المختزل", "العامل المختزل / العامل المختزل"], ans: 2, exp: "أكسدة اليوديد إلى يود تتطلب عاملاً مؤكسداً، وإزالة لون البرمنجنات تتطلب عاملاً مختزلاً (مثل H₂O₂)." },
+                    { q: "يتكون راسب أبيض عند إضافة أياً من حمض الكبريتيك المركز أو محلول نيترات الفضة إلى محلول :", options: ["كلوريد الماغنسيوم", "كبريتات الماغنسيوم", "كلوريد الباريوم", "نيترات الباريوم"], ans: 2, exp: "كلوريد الباريوم يعطي BaSO₄ الأبيض مع H₂SO₄ ويعطي AgCl الأبيض مع AgNO₃." },
+                    { q: "عند أكسدة أيونات I⁻(aq) الموجودة في محلول يوديد البوتاسيوم ثم تعريض الأبخرة الناتجة إلى ورقة مبللة بمحلول النشا فإن لونها :", options: ["يصبح أزرق", "يظل عديم اللون", "يصبح بنفسجي", "يتحول من البرتقالي إلى الأخضر"], ans: 0, exp: "أبخرة اليود البنفسجية تزرق ورقة مبللة بمحلول النشا." },
+                    { q: "جميع محاليل الأملاح التالية تكون راسب أسود عند إمرار غاز H₂S فيها عدا :", options: ["AgNO₃", "(CH₃COO)₂Pb", "Cu(NO₃)₂", "NaCl"], ans: 3, exp: "جميع أملاح الصوديوم تذوب في الماء ولا تكوّن رواسب." },
+                    { q: "يتشابه تفاعل محلول كلوريد الباريوم مع كل من محلولي فوسفات الصوديوم وكبريتات الصوديوم – كل على حدة – في :", options: ["تكون ملح شحيح الذوبان في الماء", "تصاعد غاز", "ذوبان الراسب المتكون في حمض HCl", "تكون ماء"], ans: 0, exp: "في الحالتين يتكون راسب أبيض (ملح شحيح الذوبان في الماء)." },
+                    { q: "أي المواد التالية يمكن استخدامها لتقليل أثر الرائحة النفاذة لغاز كلوريد الهيدروجين ؟", options: ["SO₂", "NH₃", "CO₂", "H₂S"], ans: 1, exp: "غاز الأمونيا (NH₃) يتفاعل مع غاز HCl مكوناً سحباً بيضاء صلبة من كلوريد الأمونيوم (NH₄Cl)." },
+                    { q: "الأيون الذي يكون راسب مع كل من أيونات الفضة وأيونات الباريوم هو :", options: ["الفوسفات", "البيكربونات", "النيترات", "الكلوريد"], ans: 0, exp: "الفوسفات يكوّن Ag₃PO₄ الأصفر مع الفضة و Ba₃(PO₄)₂ الأبيض مع الباريوم." },
+                    { q: "عند إمرار غاز ............. في محلول ............. لا يحدث تغير ملحوظ في لون المحلول :", options: ["NH₃ / NaOH", "CO₂ / Ca(OH)₂", "SO₂ / K₂Cr₂O₇ المحمضة", "H₂S / (CH₃COO)₂Pb"], ans: 0, exp: "كل من NH₃ و NaOH قاعدي فلا يحدث تفاعل أو تغير في اللون." },
+                    { q: "إذا كان لديك مخلوط من BaSO₄ و Ba₃(PO₄)₂ فأي من العبارات الآتية يعد صحيحاً ؟", options: ["يمكن فصل كل منهما عن الآخر بإضافة HCl مخفف والترشيح", "BaSO₄ لا يذوب في الماء ويذوب في HCl المخفف", "يمكن فصل كل منهما عن الآخر بإضافة الماء والترشيح", "Ba₃(PO₄)₂ يذوب في الماء ويذوب في HCl المخفف"], ans: 0, exp: "يذوب Ba₃(PO₄)₂ في حمض HCl المخفف بينما لا يذوب BaSO₄ فيمكن فصلهما بالترشيح." },
+                    { q: "أي مما يلي يستخدم للتمييز بين الملح الصلب لكبريتيد الصوديوم وكبريتات الصوديوم :", options: ["AgNO₃(s)", "Ca(OH)₂(s)", "HCl(aq)", "NaOH(aq)"], ans: 2, exp: "يتفاعل HCl المخفف مع كبريتيد الصوديوم ويتصاعد H₂S ولا يتفاعل مع كبريتات الصوديوم." },
+                    { q: "للحصول على أبخرة اليود من ملح يوديد البوتاسيوم نجري الخطوات الآتية :", options: ["إحلال مزدوج ثم اختزال فقط", "إحلال بسيط ثم أكسدة واختزال", "إحلال مزدوج ثم أكسدة واختزال", "إحلال مزدوج ثم أكسدة فقط"], ans: 2, exp: "تفاعل KI مع H₂SO₄ إحلال مزدوج يعطي HI، ثم يتأكسد HI بفعل H₂SO₄ (أكسدة واختزال) لتنتج أبخرة I₂." },
+                    { q: "يمكن التمييز بين محلول هيدروكسيد الكالسيوم ومحلول هيدروكسيد البوتاسيوم بإمرار :", options: ["كمية وفيرة من ثاني أكسيد الكربون", "كمية محدودة من ثاني أكسيد الكربون", "كمية وفيرة من أول أكسيد الكربون", "كمية محدودة من أول أكسيد الكربون"], ans: 1, exp: "كمية محدودة (لفترة قصيرة) من CO₂ تعكر هيدروكسيد الكالسيوم ولا تعكر هيدروكسيد البوتاسيوم." },
+                    { q: "عند إضافة محلول AgNO₃ إلى محلولي الملحين (X) و (Y) تكون راسب أصفر في كل منهما، وعند إضافة محلول النشادر إلى الرواسب الناتجة اختفى الراسب في حالة محلول الملح (Y) وظل كما هو في حالة محلول الملح (X)، فإن الملحين (X) و (Y) هما :", options: ["X: NaI , Y: Na₃PO₄", "X: NaCl , Y: NaBr", "X: NaNO₃ , Y: Na₂SO₄", "X: NaNO₂ , Y: NaNO₃"], ans: 0, exp: "راسب AgI أصفر لا يذوب في النشادر (X)، وراسب Ag₃PO₄ أصفر يذوب في النشادر (Y)." },
+                    { q: "كل مما يلي من العوامل المؤكسدة عدا :", options: ["محلول K₂Cr₂O₇", "محلول I₂", "HNO₃(aq)", "محلول Na₂S₂O₃"], ans: 3, exp: "ثيوكبريتات الصوديوم (Na₂S₂O₃) عامل مختزل يختزل اليود البني." },
+                    { q: "عند إضافة حمض كبريتيك مركز إلى ملحين تصاعد مع أحدهما الغاز (X) الذي يصفر ورقة مبللة بالنشا، ومع الآخر تصاعد الغاز (Y) الذي يزرق ورقة مبللة بالنشا، فإن الغازين هما :", options: ["X: HBr(g) , Y: HI(g)", "X: NO₂(g) , Y: I₂(v)", "X: Br₂(v) , Y: I₂(v)", "X: HCl(g) , Y: Br₂(v)"], ans: 2, exp: "أبخرة البروم Br₂ تصفر ورقة النشا، وأبخرة اليود I₂ تزرق ورقة النشا." },
+                    { q: "في التفاعل: Na₂X + 2HCl(aq) → 2NaCl(aq) + H₂O(l) + (X)(g) ، أي من العبارات الآتية تعبر عن الغاز الناتج (X) ؟", options: ["يخضر ورقة مبللة بمحلول ثاني كرومات البوتاسيوم المحمضة", "يسود ورقة مبللة بمحلول أسيتات الرصاص II", "يصفر ورقة مبللة بمحلول النشا", "يزرق ورقة مبللة بمحلول النشا"], ans: 0, exp: "نسبة الصوديوم 2 وتكون جزيء ماء واحد يعني أن الملح Na₂SO₃ والغاز هو SO₂ الذي يخضر ثاني كرومات البوتاسيوم." },
+                    { q: "ثلاثة محاليل أملاح (A, B, C) أضيف إلى كل منهم على حدة محلول (X) فتكون:\n• راسب أبيض يسود بالتسخين في حالة (A)\n• راسب أصفر لا يذوب في محلول النشادر في حالة (B)\n• راسب أصفر يذوب في محلول النشادر في حالة (C)\nفإن أنيونات الأملاح والكاشف (X) تكون :", options: ["X: AgNO₃ | A: SO₃²⁻ | B: PO₄³⁻ | C: I⁻", "X: AgNO₃ | A: SO₃²⁻ | B: I⁻ | C: PO₄³⁻", "X: KMnO₄ | A: I⁻ | B: SO₃²⁻ | C: PO₄³⁻", "X: Na₂S₄O₆ | A: PO₄³⁻ | B: Cl⁻ | C: NO₃⁻"], ans: 1, exp: "الكاشف هو AgNO₃: مع SO₃²⁻ يعطي أبيض يسود بالتسخين، ومع I⁻ يعطي أصفر لا يذوب في النشادر، ومع PO₄³⁻ يعطي أصفر يذوب في النشادر." },
+                    { q: "عند إضافة محلول حمض الهيدروكلوريك المخفف إلى ملحين مختلفين كل على حدة يتصاعد غاز من كل منهما وكلا الغازين قابل للأكسدة، فإن الملحين هما :", options: ["KNO₂ – K₂S", "KHCO₃ – K₂S₂O₃", "KNO₂ – K₂SO₃", "KNO₂ – K₂CO₃"], ans: 2, exp: "ينتج غاز NO (يتأكسد إلى NO₂) وغاز SO₂ (يتأكسد إلى SO₃)، بينما CO₂ غير قابل للأكسدة." }
+                ]
+            },
+            {
+                title: "المستوى الثالث: الكشف عن الشقوق القاعدية (الكاتيونات)",
+                tips: [
+                    "المجموعة التحليلية الأولى (Ag⁺, Hg⁺, Pb²⁺) تُرسب على هيئة كلوريدات باستخدام HCl المخفف.",
+                    "المجموعة التحليلية الثانية (Cu²⁺) تُرسب على هيئة كبريتيدات في وسط حامضي (H₂S + HCl المخفف).",
+                    "هيدروكسيد الألومنيوم Al(OH)₃ متردد يذوب في الزيادة من NaOH ولا يذوب في NH₄OH!"
+                ],
+                questions: [
+                    { q: "تقسم الشقوق القاعدية إلى ............. مجموعات تحليلية :", options: ["5", "6", "7", "8"], ans: 1, exp: "تقسم الكاتيونات إلى ست مجموعات تحليلية." },
+                    { q: "كاشف المجموعة التحليلية الأولى هو :", options: ["NH₄OH(aq)", "HCl(aq)", "H₂S(g) + HCl(aq)", "(NH₄)₂CO₃(aq)"], ans: 1, exp: "كاشف المجموعة التحليلية الأولى هو حمض الهيدروكلوريك المخفف HCl(aq)." },
+                    { q: "كاشف المجموعة التحليلية الثانية هو :", options: ["NH₄OH(aq)", "HCl(aq)", "H₂S(g) + HCl(aq)", "(NH₄)₂CO₃(aq)"], ans: 2, exp: "كاشف المجموعة الثانية هو غاز كبريتيد الهيدروجين في وسط حامضي (H₂S + HCl)." },
+                    { q: "كاشف المجموعة التحليلية الخامسة هو :", options: ["NH₄OH(aq)", "HCl(aq)", "H₂S(g) + HCl(aq)", "(NH₄)₂CO₃(aq)"], ans: 3, exp: "كاشف المجموعة الخامسة هو محلول كربونات الأمونيوم (NH₄)₂CO₃." },
+                    { q: "ترسب كاتيونات المجموعة التحليلية الأولى على هيئة :", options: ["كلوريدات", "هيدروكسيدات", "كبريتيدات", "كربونات"], ans: 0, exp: "ترسب على هيئة كلوريدات شحيحة الذوبان في الماء." },
+                    { q: "من كاتيونات المجموعة التحليلية الأولى كاتيون :", options: ["الرصاص (I)", "النحاس (II)", "الزئبق (II)", "الرصاص (II)"], ans: 3, exp: "كاتيونات المجموعة الأولى هي الفضة (I) والزئبق (I) والرصاص (II)." },
+                    { q: "ترسب كاتيونات المجموعة التحليلية الثانية على هيئة :", options: ["كلوريدات", "هيدروكسيدات", "كبريتيدات", "كربونات"], ans: 2, exp: "ترسب على هيئة كبريتيدات في وسط حامضي." },
+                    { q: "ترسب كاتيونات المجموعة التحليلية الثالثة على هيئة :", options: ["كلوريدات", "هيدروكسيدات", "كبريتيدات", "كربونات"], ans: 1, exp: "ترسب على هيئة هيدروكسيدات باستخدام محلول هيدروكسيد الأمونيوم." },
+                    { q: "يرسب كاتيون الرصاص II على هيئة :", options: ["كلوريد", "هيدروكسيد", "كبريتيد", "كربونات"], ans: 0, exp: "الرصاص II من المجموعة التحليلية الأولى فيرسب على هيئة كلوريد (PbCl₂)." },
+                    { q: "عند إمرار غاز H₂S في محلول حامضي لمحلول ملح ما يترسب :", options: ["Al³⁺", "Cu²⁺", "Ca²⁺", "Fe³⁺"], ans: 1, exp: "يترسب كاتيون النحاس II (Cu²⁺) على هيئة راسب أسود من CuS." },
+                    { q: "الكاتيون الذي يترسب على هيئة كلوريد شحيح الذوبان في الماء من الكاتيونات التالية هو :", options: ["Cu⁺²", "Hg⁺", "Fe⁺²", "Al⁺³"], ans: 1, exp: "الزئبق الأحادي (Hg⁺) من المجموعة التحليلية الأولى." },
+                    { q: "يستخدم حمض الهيدروكلوريك المخفف في الكشف عن أنيون ............. وكاتيون ............. :", options: ["النيتريت / الرصاص II", "النيترات / الكالسيوم", "الكبريتات / الزئبق II", "الفوسفات / الفضة I"], ans: 0, exp: "HCl المخفف يكشف عن أنيون النيتريت (NO₂⁻) وكاتيون الرصاص II (Pb²⁺)." },
+                    { q: "محلول الملح + محلول هيدروكسيد الصوديوم ← يتكون راسب جيلاتيني بني محمر، الكاتيون هو :", options: ["نحاس II", "أمونيوم", "حديد III", "حديد II"], ans: 2, exp: "هيدروكسيد الحديد III (Fe(OH)₃) راسب جيلاتيني بني محمر." },
+                    { q: "عند إضافة محلول هيدروكسيد الصوديوم إلى محلول كبريتات حديد (II) يتكون راسب لونه :", options: ["بني محمر", "أزرق قاتم", "أبيض جيلاتيني", "أبيض مخضر"], ans: 3, exp: "يتكون راسب أبيض يتحول إلى أبيض مخضر بالتعرض للهواء من Fe(OH)₂." },
+                    { q: "يتم الكشف عن الكاتيونات التالية باستخدام HCl(aq) ما عدا :", options: ["الرصاص (II)", "الحديد (II)", "الفضة (I)", "الزئبق (I)"], ans: 1, exp: "الحديد (II) من المجموعة التحليلية الثالثة وليس الأولى." },
+                    { q: "يتم الكشف عن الكاتيونات التالية باستخدام هيدروكسيد الأمونيوم ما عدا :", options: ["الرصاص (II)", "الحديد (II)", "الحديد (III)", "الألومنيوم"], ans: 0, exp: "الرصاص (II) من المجموعة الأولى ويُكشف عنه بحمض HCl المخفف." },
+                    { q: "عند إضافة محلول NaOH إلى محلول ملح ............. يتكون راسب جيلاتيني بني محمر :", options: ["نحاس (II)", "حديد (II)", "حديد (III)", "ألومنيوم"], ans: 2, exp: "يتكون هيدروكسيد الحديد III الجيلاتيني البني المحمر." },
+                    { q: "يكون كاتيون ............. مع محلول NaOH راسب يذوب في الوفرة منه :", options: ["Na⁺", "Al⁺³", "Fe⁺²", "Fe⁺³"], ans: 1, exp: "راسب Al(OH)₃ متردد يذوب في الزيادة من NaOH مكوناً ميتا ألومينات الصوديوم." },
+                    { q: "يتكون راسب ............. عند إضافة حمض كبريتيك مخفف إلى محلول كلوريد الكالسيوم :", options: ["أصفر", "أبيض", "أبيض مصفر", "أزرق"], ans: 1, exp: "يتكون راسب أبيض من كبريتات الكالسيوم (CaSO₄)." },
+                    { q: "عند إذابة كربونات الكالسيوم في الماء المحتوي على CO₂ يتكون :", options: ["بيكربونات الكالسيوم", "أكسيد الكالسيوم", "هيدروكسيد الكالسيوم", "لا يحدث شيء"], ans: 0, exp: "تتحول كربونات الكالسيوم غير الذائبة إلى بيكربونات الكالسيوم Ca(HCO₃)₂ الذائبة في الماء." },
+                    { q: "عند إضافة محلول ............. إلى محلول كبريتات حديد II يتكون راسب أبيض مخضر :", options: ["هيدروكسيد الصوديوم", "بروميد الكالسيوم", "نيترات الماغنسيوم", "أسيتات الرصاص II"], ans: 0, exp: "يتكون راسب أبيض مخضر من هيدروكسيد الحديد II." },
+                    { q: "عند إضافة محلول هيدروكسيد الصوديوم إلى محلول ............. يتكون راسب أبيض يذوب في الزيادة منه، وعند إضافة هذا المحلول المجهول إلى ملح كلوريد الباريوم يتكون راسب لونه ............. :", options: ["FeCl₃ / بني محمر", "Al₂(SO₄)₃ / أبيض", "CaSO₄ / أبيض", "FeCl₂ / أبيض مخضر"], ans: 1, exp: "المحلول هو Al₂(SO₄)₃؛ يكوّن Al(OH)₃ مع NaOH ويكوّن BaSO₄ الأبيض مع BaCl₂." },
+                    { q: "تكسب كاتيونات الكالسيوم المتطايرة لهب بنزن لون :", options: ["أحمر طوبي", "أصفر ذهبي", "أحمر قرمزي", "بني محمر"], ans: 0, exp: "في الكشف الجاف تعطي كاتيونات الكالسيوم لوناً أحمر طوبياً." },
+                    { q: "عند ذوبان برادة الحديد في حمض هيدروكلوريك مخفف وإضافة الصودا الكاوية للناتج يتكون :", options: ["FeCl₂", "FeCl₃", "Fe(OH)₂", "Fe(OH)₃"], ans: 2, exp: "يتكون FeCl₂ أولاً، ثم يتفاعل مع الصودا الكاوية مكوناً راسب Fe(OH)₂." },
+                    { q: "محلول يحتوي على خليط من أيونات ............. وأيونات ............. يكون راسب أبيض مخضر عند إضافة محلول النشادر إليه، بينما يتصاعد منه أبخرة بنية حمراء عند إضافة حمض الكبريتيك المركز إليه مع التسخين :", options: ["NH₄⁺ , Fe⁺³", "NH₄⁺ , Cu⁺²", "NO₃⁻ , Fe⁺²", "Cu⁺² , NO₃⁻"], ans: 2, exp: "أبيض مخضر يدل على Fe⁺²، وأبخرة بنية حمراء مع H₂SO₄ المركز تدل على NO₃⁻." },
+                    { q: "عند إضافة ............. إلى محلول كبريتات الحديد II ثم إضافة محلول NaOH إلى الناتج يتكون راسب بني محمر :", options: ["C(s)", "KMnO₄(aq)", "CO(g)", "H₂(g)"], ans: 1, exp: "KMnO₄ عامل مؤكسد يؤكسد كبريتات الحديد II إلى كبريتات الحديد III التي تعطي راسب بني محمر مع NaOH." },
+                    { q: "كل محاليل الأملاح الآتية تكون راسب مع محلول هيدروكسيد الصوديوم عدا :", options: ["كلوريد الحديد II", "كربونات البوتاسيوم", "كبريتات الحديد III", "كلوريد الألومنيوم"], ans: 1, exp: "لا يحدث تفاعل بين NaOH وكربونات البوتاسيوم لأن جميع أملاح الصوديوم والبوتاسيوم تذوب في الماء." },
+                    { q: "أي المركبات الآتية يمكنه الذوبان في الزيادة من محلول هيدروكسيد الصوديوم ؟", options: ["هيدروكسيد الخارصين", "هيدروكسيد الألومنيوم", "هيدروكسيد النحاس II", "الإجابتان (أ) ، (ب) فقط"], ans: 3, exp: "هيدروكسيد الألومنيوم وهيدروكسيد الخارصين أكاسيد/هيدروكسيدات مترددة تذوب في القلويات القوية." },
+                    { q: "خليط من مادة Fe(OH)₃ مع Al(OH)₃، للحصول على Fe(OH)₃ من هذا الخليط يمكن إضافة ............. إلى الخليط ثم الترشيح :", options: ["NaCl", "NaBr", "NaOH", "AlCl₃"], ans: 2, exp: "إضافة NaOH تذيب Al(OH)₃ المتردد ويبقى Fe(OH)₃ غير ذائب فيُفصل بالترشيح." },
+                    { q: "يمكن تحضير كل المركبات الآتية بطريقة الترسيب عدا :", options: ["هيدروكسيد الألومنيوم", "كبريتات الأمونيوم", "فوسفات الباريوم", "كلوريد الفضة"], ans: 1, exp: "كبريتات الأمونيوم تذوب في الماء فلا يمكن تحضيرها بالترسيب." },
+                    { q: "إذا علمت أن كاشف المجموعة التحليلية الخامسة هو محلول كربونات الأمونيوم، في حدود دراستك أياً من الكاتيونات الآتية يمكن أن ينتمي إلى هذه المجموعة ؟", options: ["Ca²⁺ فقط", "Ca²⁺ , Ba²⁺ , Sr²⁺", "Ca²⁺ , Ba²⁺ فقط", "Sr²⁺ , Na⁺ , Ba²⁺ , K⁺ , Ca²⁺"], ans: 1, exp: "كربونات الكالسيوم والباريوم والاسترانشيوم جميعها لا تذوب في الماء فترسب بواسطة كربونات الأمونيوم." },
+                    { q: "يمكن التفرقة بين ............. عن طريق الذوبان في الماء :", options: ["كربونات الصوديوم وكربونات البوتاسيوم", "كربونات كالسيوم وكبريتات كالسيوم", "كبريتات صوديوم وكبريتات رصاص II", "كلوريد زئبق I وكربونات باريوم"], ans: 2, exp: "كبريتات الصوديوم تذوب في الماء بينما كبريتات الرصاص II راسب أبيض لا يذوب في الماء." },
+                    { q: "جميع الرواسب الآتية تذوب في HCl المخفف عدا :", options: ["فوسفات باريوم", "هيدروكسيد الألومنيوم", "كبريتات باريوم", "كربونات الكالسيوم"], ans: 2, exp: "كبريتات الباريوم (BaSO₄) راسب أبيض لا يذوب في حمض HCl المخفف." },
+                    { q: "أي الأيونات التالية يكون راسب مع كل من أيونات النحاس II والرصاص II ؟", options: ["SO₄²⁻", "CH₃COO⁻", "S²⁻", "HCO₃⁻"], ans: 2, exp: "أيون الكبريتيد (S²⁻) يكوّن راسب أسود مع النحاس II (CuS) ومع الرصاص II (PbS)." },
+                    { q: "يمكن الكشف عن شقي المركب ............. بتجربة واحدة باستخدام ............. :", options: ["كلوريد البوتاسيوم / حمض الكبريتيك المركز", "نيتريت فضة / حمض الهيدروكلوريك مخفف", "كبريتات الفضة / كلوريد الباريوم", "كلوريد الحديد III / هيدروكسيد الصوديوم"], ans: 2, exp: "مع كبريتات الفضة و BaCl₂ يتكون راسبان في نفس الوقت: BaSO₄ أبيض و AgCl أبيض." },
+                    { q: "يستخدم نفس الكاشف للتعرف على شقي ملح :", options: ["FeCl₃", "Cu(NO₃)₂", "Hg₂(NO₂)₂", "AgI"], ans: 2, exp: "حمض HCl المخفف يكشف عن كاتيون الزئبق الأحادي (المجموعة الأولى) وأنيون النيتريت." },
+                    { q: "قام أحد الطلاب بإضافة كاشف هيدروكسيد الأمونيوم إلى محلول ملح من أملاح الحديد II فتكون راسب لونه مختلف عن المتوقع، فإن السبب المحتمل لذلك هو أن :", options: ["الكاشف المستخدم خطأ", "الكاشف قاعدة قوية", "التفاعل يحتاج إلى تسخين", "الملح مخلوط بأملاح أخرى"], ans: 3, exp: "تداخل ألوان الرواسب يدل على أن الملح غير نقي ومخلوط بأملاح أخرى." },
+                    { q: "أحد الأملاح يكون راسب أبيض مع نيترات الفضة وأبيض مخضر مع محلول النشادر فإن الملح هو :", options: ["كلوريد الحديد III", "بروميد الحديد II", "بروميد الألومنيوم", "كلوريد الحديد II"], ans: 3, exp: "راسب أبيض مع AgNO₃ يدل على الكلوريد، وأبيض مخضر مع النشادر يدل على الحديد II." },
+                    { q: "أضيف محلول هيدروكسيد البوتاسيوم لمحلول ملح كبريتات حديد II معد منذ فترة طويلة في كأس زجاجي، فيتكون راسب لونه :", options: ["جيلاتيني أبيض", "أبيض مخضر", "جيلاتيني أخضر", "بني محمر"], ans: 3, exp: "لأنه معد منذ فترة طويلة فقد تأكسد بفعل الهواء إلى كبريتات حديد III فيعطي راسب بني محمر." },
+                    { q: "عند إمرار غاز كبريتيد الهيدروجين في محلول حمضي لأحد الأملاح يتكون راسب أسود، وعند إضافة محلول كلوريد الباريوم إلى محلول نفس الملح يتكون راسب أبيض فإن الملح يكون :", options: ["Na₃PO₄", "CuSO₄", "(NH₄)₃PO₄", "CuCl₂"], ans: 1, exp: "راسب أسود مع H₂S في وسط حامضي يدل على Cu²⁺، وراسب أبيض مع BaCl₂ يدل على SO₄²⁻." },
+                    { q: "أي مما يلي يستخدم للتمييز بين محلول كبريتات الألومنيوم ومحلول كلوريد الحديد II (BaCl₂(aq), HCl(aq), NaOH(aq)) ؟", options: ["BaCl₂(aq) و HCl(aq)", "NaOH(aq) فقط", "HCl(aq) فقط", "BaCl₂(aq) و NaOH(aq)"], ans: 3, exp: "كل من BaCl₂ (يرسب الكبريتات ولا يتفاعل مع الكلوريد) و NaOH (يعطي أبيض مع Al³⁺ وأبيض مخضر مع Fe²⁺) يصلح للتمييز." },
+                    { q: "أي من المركبات التالية يستخدم للكشف عن شقي ملح نيترات الرصاص II ؟", options: ["حمض نيتريك", "حمض هيدروكلوريك", "حمض كبريتيك", "حمض كربونيك"], ans: 2, exp: "حمض الكبريتيك المركز يكشف عن الرصاص II (راسب أبيض PbSO₄) وعن النيترات (أبخرة بنية حمراء NO₂)." }
+                ]
+            }
+        ];
+
+        // متغيرات حالة اللعبة
+        let playerName = "بطل الكيمياء";
+        let currentLevelIndex = 0;
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let lives = 5;
+        let skips = 3;
+        let isAnswered = false;
+        const letters = ["أ", "ب", "ج", "د"];
+
+        function setTheme(theme) {
+            document.body.className = `theme-${theme}`;
+            document.querySelectorAll(".theme-btn").forEach(btn => btn.classList.remove("active"));
+            document.getElementById(`btn-theme-${theme}`).classList.add("active");
+        }
+
+        // الانتقال إلى شاشة الاستعداد (جاري البدء + نصيحة)
+        function prepareLevel(levelIdx) {
+            const inputVal = document.getElementById("player-name-input").value.trim();
+            playerName = inputVal !== "" ? inputVal : "بطل الكيمياء";
+
+            currentLevelIndex = levelIdx;
+            const level = levelsData[levelIdx];
+            const randomTip = level.tips[Math.floor(Math.random() * level.tips.length)];
+
+            document.getElementById("start-screen").classList.add("hidden");
+            document.getElementById("end-screen").style.display = "none";
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("ready-screen").classList.remove("hidden");
+
+            document.getElementById("ready-greeting").innerText = `أهلاً بك يا ${playerName}! 🚀`;
+            document.getElementById("ready-level-title").innerText = level.title;
+            document.getElementById("ready-level-info").innerHTML = `
+                عدد الأسئلة في هذا المستوى: <strong>${level.questions.length} سؤالاً</strong> (بدون وقت محدد)<br>
+                لديك <strong>5 قلوب ❤️</strong> للمحاولات و <strong>3 تخطيات ⏩</strong>. هل أنت مستعد؟
+            `;
+            document.getElementById("chemistry-tip-text").innerText = randomTip;
+        }
+
+        // بدء الاختبار الفعلي
+        function startActualQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            lives = 5;
+            skips = 3;
+
+            document.getElementById("ready-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.remove("hidden");
+            document.getElementById("display-player-name").innerText = playerName;
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const level = levelsData[currentLevelIndex];
+            const qObj = level.questions[currentQuestionIndex];
+
+            updateStatusBar();
+            const progressPercent = (currentQuestionIndex / level.questions.length) * 100;
+            document.getElementById("progress-fill").style.width = `${progressPercent}%`;
+
+            document.getElementById("question-text").innerText = `${currentQuestionIndex + 1}. ${qObj.q}`;
+
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerHTML = `<span class="option-letter">${letters[idx]}</span> <span>${opt}</span>`;
+                btn.onclick = () => checkAnswer(idx, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById("explanation-box").style.display = "none";
+            document.getElementById("btn-next").style.display = "none";
+        }
+
+        function checkAnswer(selectedIdx, selectedBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const level = levelsData[currentLevelIndex];
+            const qObj = level.questions[currentQuestionIndex];
+            const allBtns = document.querySelectorAll(".option-btn");
+            allBtns.forEach(b => b.disabled = true);
+
+            if (selectedIdx === qObj.ans) {
+                selectedBtn.classList.add("correct");
+                score += 10;
+                playSound('correct');
+                confetti({ particleCount: 30, spread: 50, origin: { y: 0.8 } });
+            } else {
+                selectedBtn.classList.add("wrong");
+                allBtns[qObj.ans].classList.add("correct");
+                lives--;
+                playSound('wrong');
+            }
+
+            updateStatusBar();
+
+            const expBox = document.getElementById("explanation-box");
+            expBox.innerHTML = `<strong>💡 التوضيح:</strong> ${qObj.exp}`;
+            expBox.style.display = "block";
+
+            if (lives <= 0) {
+                setTimeout(() => endGame('lives'), 1300);
+            } else {
+                document.getElementById("btn-next").style.display = "block";
+            }
+        }
+
+        function skipQuestion() {
+            if (isAnswered || skips <= 0) return;
+            skips--;
+            nextQuestion();
+        }
+
+        function nextQuestion() {
+            const level = levelsData[currentLevelIndex];
+            currentQuestionIndex++;
+            if (currentQuestionIndex < level.questions.length) {
+                loadQuestion();
+            } else {
+                endGame('completed');
+            }
+        }
+
+        function updateStatusBar() {
+            document.getElementById("score-val").innerText = score;
+            document.getElementById("lives-val").innerText = `${lives}/5`;
+            document.getElementById("skips-val").innerText = `${skips}/3`;
+
+            const skipBtn = document.getElementById("btn-skip");
+            skipBtn.innerText = `⏩ تخطي السؤال (${skips})`;
+            if (skips <= 0) {
+                skipBtn.style.opacity = "0.5";
+                skipBtn.style.cursor = "not-allowed";
+            } else {
+                skipBtn.style.opacity = "1";
+                skipBtn.style.cursor = "pointer";
+            }
+        }
+
+        function endGame(reason) {
+            playSound('win');
+            const level = levelsData[currentLevelIndex];
+            const maxScore = level.questions.length * 10;
+            const percentage = (score / maxScore) * 100;
+
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("end-screen").style.display = "block";
+
+            document.getElementById("cert-level-title").innerText = level.title;
+            document.getElementById("cert-student-name").innerText = `الطالب / ${playerName}`;
+            document.getElementById("final-score-val").innerText = `${score} / ${maxScore} نقطة`;
+
+            let msg = "";
+            if (reason === 'lives') {
+                msg = `❤️ انتهت محاولاتك الخمس يا ${playerName}! لكن مجهودك رائع، راجع التوضيحات وحاول مرة أخرى لتصل للقمة 💪`;
+                document.getElementById("evaluation-text").style.color = "#f87171";
+            } else if (percentage >= 90) {
+                msg = `🌟 ألف مبروك يا ${playerName}! أداء أسطوري ومستوى عبقري في الكيمياء يشرف معلمك 🏆`;
+                document.getElementById("evaluation-text").style.color = "#10b981";
+                confetti({ particleCount: 150, spread: 100 });
+            } else if (percentage >= 70) {
+                msg = `👏 أحسنت يا ${playerName}! مستوى متميز جداً وقريب من الدرجة النهائية، استمر في التفوق!`;
+                document.getElementById("evaluation-text").style.color = "#38bdf8";
+                confetti({ particleCount: 70, spread: 70 });
+            } else {
+                msg = `💪 بداية موفقة يا ${playerName}! استمر في التدريب ومراجعة الملاحظات وستحقق أعلى الدرجات بإذن الله.`;
+                document.getElementById("evaluation-text").style.color = "#fbbf24";
+            }
+
+            document.getElementById("evaluation-text").innerHTML = msg;
+        }
+
+        function downloadResultImage() {
+            const card = document.getElementById("export-card");
+            html2canvas(card, { scale: 2.5 }).then(canvas => {
+                const link = document.createElement("a");
+                link.download = `شهادة_${playerName}_${score}_نقطة.png`;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+            });
+        }
+
+        function shareWhatsApp() {
+            const level = levelsData[currentLevelIndex];
+            const text = `أنا ${playerName} حققتُ ${score} نقطة في تحدي (${level.title})! ⚗️🏆\nتحت إشراف الأستاذ: عبد الرحمن عبد الله (01021779644).`;
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function shareFacebook() {
+            const level = levelsData[currentLevelIndex];
+            const text = `أنهيتُ بنجاح تحدي (${level.title}) وحققتُ ${score} نقطة! 🚀\nالطالب: ${playerName} | إعداد: أ/ عبد الرحمن عبد الله - 01021779644`;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("تم نسخ نص النتيجة بنجاح! يمكنك الآن لصقها في منشور على فيسبوك.");
+            });
+        }
+
+        function goHome() {
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("ready-screen").classList.add("hidden");
+            document.getElementById("end-screen").style.display = "none";
+            document.getElementById("start-screen").classList.remove("hidden");
+        }
+
+        window.onload = () => {
+            setTheme('dark');
+            document.body.addEventListener('click', () => getAudioContext(), { once: true });
+        };
+    </script>
+</body>
+</html>
